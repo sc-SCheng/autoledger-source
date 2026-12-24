@@ -63,10 +63,27 @@
 <div class="wrap">
 
 <header>
-  <div class="badge">iOS 27.2.1 · 全程不需要电脑 · 不需要同一 Wi-Fi</div>
+  <div class="badge">iOS 27.2.1 · 首选：在电脑上装 · 之后全程不需要电脑</div>
   <h1>自动记账 · 长期免费使用</h1>
-  <p class="sub">SideStore 方案 · 官方三步流程（已按你公司网络实测优化）</p>
+  <p class="sub">SideStore 方案 · <b>官方最新路线：在电脑上用 iloader 安装</b>（已按你公司网络实测优化）</p>
 </header>
+
+<div class="card ok">
+  <p><b>✅ 先看这里：官方现在的首选路线是「在电脑上装」。</b></p>
+  <p>SideStore 官方文档（<code>docs.sidestore.io/docs/installation/install</code>）现在明确写着：
+  <b>On your computer — Connect your iPhone via USB, open iloader, sign in, select device,
+  choose "Install SideStore"</b>。</p>
+  <p>用电脑装有<b>三个实质好处</b>：① 绕开手机端 SideInstaller 的 <code>-29004</code> 登录难题；
+  ② iloader 的 Anisette 客户端信息是<b>苹果唯一接受的拼写</b>；
+  ③ iloader 会<b>自动把 pairing file 写进手机</b>，不用再折腾画中画配对。</p>
+</div>
+
+<div class="card danger">
+  <p><b>⚠️ 但「装 SideStore」这一步在电脑上做，「之后续签」还是在手机上自动做。</b></p>
+  <p>SideStore 的价值就是：装好之后，<b>它自己在手机上每 7 天续签一次</b>，
+  不需要电脑、不需要 Xcode、不需要你再动手。所以不是「一直在电脑上」，而是
+  <b>「电脑上装一次 → 手机上永久自动续签」</b>。</p>
+</div>
 
 <div class="card ok">
   <p><b>✅ 所有文件都在公网（GitHub）上</b>，手机直接下载。
@@ -89,6 +106,112 @@
   <p><b>⚠️ a-Shell mini 只认「单条命令」。</b>它的解析器不支持 <code>until</code>、<code>for</code>、
   以及用分号串起来的多条命令——粘进去会报 <code>until: command not found</code>。</p>
   <p>本页所有命令都是<b>一行管道</b>，照抄即可。</p>
+</div>
+
+<h2><span class="n">A</span>路线 A：在电脑上装 SideStore（官方首选 ⭐ 推荐）</h2>
+<div class="card ok">
+  <p><b>这条路绕开了你在手机上遇到的 <code>-29004</code>。</b>
+  iloader 在 Mac 上完成 Anisette 登录与签名，<b>根本不经过手机上那个会报错的环节</b>。</p>
+</div>
+
+<div class="card">
+  <h3>① 你的 Mac 上已经装好 iloader 了</h3>
+  <p class="mono">✅ 已完成：<b>iloader 2.4.5</b> 已安装到 <code>/Applications/iloader.app</code>，
+  SHA-256 已与 Homebrew 官方 cask 值逐位核对一致（<code>248a6aab…da47</code>），
+  代码签名有效（<code>TeamIdentifier=42Q7QX86GV</code>）。</p>
+  <p class="mono">没装的话：<b>brew install --cask iloader</b>，
+  或从 <a href="https://github.com/nab138/iloader/releases">GitHub Release</a> 下载
+  <code>iloader-darwin-universal.dmg</code>。</p>
+  <div class="card warn" style="margin:12px 0 0">
+    <p class="mono">📌 <b>公司网络下 GitHub Release 直链会卡住</b>（实测 60～85 秒超时）。
+    用代理通道：<code>https://ghproxy.net/https://github.com/nab138/iloader/releases/download/v2.4.5/iloader-darwin-universal.dmg</code>
+    ——已实测可用，下载后务必核对 SHA-256。</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>② 用数据线连上 iPhone，解锁</h3>
+  <div class="tap"><b>①</b> 数据线连 Mac 与 iPhone，手机<b>保持解锁</b>并停在主屏幕</div>
+  <div class="tap"><b>②</b> 打开 Mac 上的 <b>iloader</b>，左侧「设备」区应显示 <b>S.C（iPhone Air, iOS 27.2.1）</b></div>
+  <div class="tap"><b>③</b> 若手机弹「信任此电脑」，点<b>信任</b>并输入锁屏密码</div>
+  <div class="card blue" style="margin:12px 0 0">
+    <p class="mono">📌 <b>已实测</b>：iloader 启动后 1 秒内就通过 usbmuxd 认出了你的设备
+    （<code>SerialNumber: 00008150-001028263AF2401C</code>），并已自动建立 pairing file 钥匙串条目。</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>③ 登录 Apple ID</h3>
+  <p>用 <b>开发者账号</b> <code>1506793276@qq.com</code> 登录（<b>不要用英区那个</b>——
+  英区账号只用来从 App Store 装 WireGuard / a-Shell）。</p>
+  <div class="tap"><b>①</b> iloader 左侧点你的账号 → <b>登录 / Sign in</b></div>
+  <div class="tap"><b>②</b> 填账号、密码</div>
+  <div class="tap"><b>③</b> 双重验证码：会收到 6 位码，填进去</div>
+  <div class="card warn" style="margin:12px 0 0">
+    <p class="mono"><b>⚠️ iloader 的 Anisette 服务器</b>：设置里可改，默认是
+    <code>https://ani.iloader.app</code>。如果你公司网络访问不了它，
+    在 iloader <b>设置 → Anisette Server</b> 里换成下面任一个（我们实测都能应答）：</p>
+    <pre><code>https://new.ani.sidestore.io
+https://ani3.stikstore.app
+https://ani2.stikstore.app</code></pre>
+    <p class="mono"><b>⚠️ 别用</b> <code>mac-ani.jkcoxson.com</code> —— 它声明的是
+    <code>&lt;macOS;27.0&gt;</code>（无空格），苹果自 2026-11-20 起对这种一律返回 <b>503</b>。</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>④ 一键安装 SideStore</h3>
+  <p>在 iloader 的「快捷安装 / Quick Install」区点 <b>SideStore（稳定版）</b>。</p>
+  <p class="mono">底部进度面板会依次走三步：</p>
+  <div class="tap"><b>①</b> 下载 SideStore.ipa（约 20 秒）</div>
+  <div class="tap"><b>②</b> 签名并安装到手机（约 2 分钟，需要申请开发证书）</div>
+  <div class="tap"><b>③</b> <b>自动写入 pairing file</b>（约 10 秒）—— 这是 iloader 比手机端省事的关键</div>
+  <div class="card danger" style="margin:12px 0 0">
+    <p class="mono"><b>⚠️ 全程别拔线、别锁屏。</b>第 ② 步失败常见原因：</p>
+    <ul class="mono" style="margin:6px 0 0 18px">
+      <li><code>0xe8008024 配对文件被禁</code> → 苹果风控，等 30 分钟重试</li>
+      <li><code>名额已满 / Not enough available app IDs</code> → 侧栏「App IDs」清掉旧的</li>
+      <li><code>-29004</code> → 换 Anisette 服务器（见上）</li>
+      <li><code>Invalid Page（启动即闪退）</code> → iloader 已知 bug（iOS 27），
+      改用 iloader 的 <b>Import IPA</b> 手动导入本项目的
+      <code>AutoLedger-unsigned.ipa</code>，或换 Xcode 路线</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h3>⑤ 手机上完成收尾（3 步）</h3>
+  <div class="tap"><b>①</b> <b>设置 › 通用 › VPN 与设备管理</b> → 点你的 Apple 账号 → <b>信任</b> → 输入锁屏密码</div>
+  <div class="tap"><b>②</b> <b>设置 › 隐私与安全性 › 开发者模式</b> → 打开（已开过就跳过）</div>
+  <div class="tap"><b>③</b> 打开 <b>SideStore</b> → 用<b>同一个账号</b>登录 → 进「我的 App」→
+  点 SideStore 右边那个 <b>「7 DAYS」</b> 数字，手动刷新一次</div>
+  <div class="card ok" style="margin:12px 0 0">
+    <p class="mono"><b>✅ 到这一步就彻底自由了。</b>之后 SideStore <b>自己在手机上每 7 天自动续签</b>，
+    不需要电脑、不需要 Xcode、不需要你做任何事。</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>⑥ 装「自动记账」</h3>
+  <p>SideStore 里 <b>设置 › 侧载源 / Sources</b> → 添加下面的源地址：</p>
+  <pre><code>https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/source.json</code></pre>
+  <p class="mono">然后在「我的 App」里点 <b>＋</b>，选 <b>自动记账</b> → 安装。</p>
+  <p class="mono">也可以直接用 iloader 的 <b>Import IPA</b> 导入
+  <code>AutoLedger-unsigned.ipa</code>（bundle id <code>com.sc.autoledger.2026</code>，
+  与你现在装的完全一致，<b>账本数据会完整保留</b>）。</p>
+</div>
+
+<div class="card danger">
+  <p class="mono"><b>⚠️ 免费账号只有 3 个 App 名额</b>（含 SideStore 自己），
+  每周最多 10 个新 App ID。SideStore + 自动记账 刚好够，别再装别的侧载 App。</p>
+</div>
+
+<hr style="border:none;border-top:1px solid var(--line);margin:32px 0">
+
+<h2><span class="n">B</span>路线 B：手机上装（官方原始三步流程）</h2>
+<div class="card">
+  <p class="mono">这条路是 SideInstaller 自己装 SideStore。你现在卡在 <code>-29004</code>，
+  建议直接用上面的<b>路线 A</b>。下面保留作备用（比如 Mac 不在手边时）。</p>
 </div>
 
 <h2><span class="n">1</span>确认两个免费 App 已就位</h2>
@@ -352,8 +475,13 @@
   <table class="tbl">
     <tr><th>现象</th><th>怎么办</th></tr>
     <tr><td>下载的 Loopback.conf 打不开 / 显示成文本</td><td>用 GitHub Release 那个按钮（<code>attachment</code> 头）。还是不行就下 <code>Loopback.zip</code></td></tr>
-    <tr><td><b>Auth error -29004</b><br>environment mismatch</td><td>在 <b>SideInstaller 设置 › Anisette 服务器</b> 里指定 <code>SideStore (New)</code>，冷却 5～15 分钟再试；或换手机热点。详见第 <b>4.5 节</b></td></tr>
+    <tr><td><b>Auth error -29004</b><br>environment mismatch</td><td><b>首选：改用路线 A（在电脑上用 iloader 装）</b>——iloader 在 Mac 上做登录，客户端信息是苹果唯一接受的拼写，绕开这个坑。实在要在手机上解：<b>SideInstaller 设置 › Anisette 服务器</b> 里指定 <code>SideStore (New)</code>，冷却 5～15 分钟再试；或换手机热点。详见第 <b>4.5 节</b></td></tr>
     <tr><td>在 SideStore 里 -29004</td><td>这次是<b>关掉</b> On-Device Anisette，并选带 <b>new</b> 的服务器、关掉 Enable Auto Rotation。方向与 SideInstaller 相反，别弄混</td></tr>
+    <tr><td>iloader 报 <code>0xe8008024</code><br>配对文件被禁</td><td>苹果风控。等 <b>30 分钟</b>再试，别连着重试</td></tr>
+    <tr><td>iloader 报 <b>Invalid Page</b><br>装完启动即闪退</td><td>iloader 在 iOS 27 上的已知 bug（<code>apple-codesign-quick</code> 写的签名在 iOS 27 上被拒）。改用 iloader 的 <b>Import IPA</b> 手动导入，或走 Xcode 路线</td></tr>
+    <tr><td>iloader 报 <b>名额已满</b></td><td>侧栏「App IDs」里清掉旧条目。免费账号同时只能有 3 个侧载 App</td></tr>
+    <tr><td>iloader 连不上 Anisette</td><td>设置里换服务器：<code>new.ani.sidestore.io</code> / <code>ani3.stikstore.app</code>。<b>别用 jkcoxson</b>（拼写 <code>macOS</code>，苹果返回 503）</td></tr>
+    <tr><td>GitHub Release 下载卡住 60 秒+</td><td>公司网络的问题。用代理：<code>https://ghproxy.net/https://github.com/...</code></td></tr>
     <tr><td>SideInstaller 装 SideStore 时报连不上</td><td>SideInstaller 2.6.0 <b>必须开着 Loopback</b>（免 VPN 是 2.7.0 的新特性，尚未发布）</td></tr>
     <tr><td><code>until: command not found</code></td><td>a-Shell mini 不支持复合语句。用本页的单行管道命令</td></tr>
     <tr><td><code>curl: (7) Failed to connect</code> 到 10.8.68.11</td><td>公司网络的客户端隔离，手机到不了 Mac。改用本页的公网直链</td></tr>
