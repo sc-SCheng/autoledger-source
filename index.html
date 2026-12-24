@@ -148,8 +148,8 @@
   <div class="card blue" style="margin:12px 0 0">
     <p><b>📌 为什么不是官方那条 <code>raw.githubusercontent.com</code> 地址？</b></p>
     <p class="mono">官方脚本依次尝试 4 个下载源。我们实测：在你公司网络下
-    <code>raw.githubusercontent.com</code> 极慢（15～46 秒甚至超时），
-    而 <code>cdn.jsdelivr.net</code> 只要 <b>0.35 秒</b>。</p>
+    <code>raw.githubusercontent.com</code> <b>时快时慢</b>——快的 1.9 秒，慢的 15～46 秒甚至超时，
+    属于随机抖动；而 <code>cdn.jsdelivr.net</code> 稳定在 <b>0.2～0.7 秒</b>。</p>
     <p class="mono">上面这条命令用的是<b>官方原版脚本</b>，只是把 jsDelivr 放在了<b>下载源列表最前面</b>。
     脚本的 <b>SHA-256 校验逻辑完全没动</b>，下载到的文件与官方发布版<b>字节级完全一致</b>（已校验）。
     哪个源先通就用哪个，失败会自动换下一个。</p>
@@ -161,6 +161,11 @@
     <pre><code>curl -fsSL https://cdn.jsdelivr.net/gh/sc-SCheng/autoledger-source@main/install-fast.sh | sh</code></pre>
     <p class="mono">或者从 GitHub Release 取同一份文件：</p>
     <pre><code>curl -fsSL https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/install-fast.sh | sh</code></pre>
+    <div class="card warn" style="margin:12px 0 0">
+      <p class="mono"><b>⚠️ 注意：jsDelivr 链接里的 <code>@main</code> 不能改成 <code>@v1.0</code> 或 <code>@1.0</code>。</b>
+      那两个写法实测一律 <b>404</b>——因为 tag v1.0 指向的是早期版本，那时仓库里只有 3 个文件，
+      没有 <code>Loopback.conf</code>、<code>install-fast.sh</code> 这些。</p>
+    </div>
     <p class="mono">还不行就换手机热点再试。公司网络限 GitHub 是常见情况。</p>
   </details>
 </div>
