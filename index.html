@@ -188,7 +188,62 @@
     苹果 2026 年 11 月改了规则，默认的 Anisette 服务器和设备身份都不认了：
     到 <b>SideStore 设置 › Anisette URL</b> 改成 <code>https://new.ani.sidestore.io</code>，
     重置 adi.pb 后重新登录。503 也可能是苹果限流——<b>等 5～15 分钟</b>再试，别连着重试。</p>
+    <p><b>如果是报 <code>-29004</code>（environment mismatch），往下看第 4.5 节</b>，那里有确定解法。</p>
   </div>
+</div>
+
+<h2><span class="n">4.5</span>报错 <code>-29004</code> 的专门解法</h2>
+<div class="card danger">
+  <p><b>报错长这样：</b></p>
+  <pre><code>Failed to log in to Apple ID
+└ Auth error -29004: This action could not be completed
+  due to possible environment mismatch.</code></pre>
+  <p><b>这跟你的 Apple ID 无关，跟密码无关，也不是网络问题。</b>
+  它是 <b>Anisette</b>（苹果的「设备身份」模拟）环节对不上号——
+  远程 Anisette 服务器返回的身份标识和苹果那边预期的对不上。</p>
+</div>
+
+<div class="card ok">
+  <p><b>✅ 首选解法：开启 On-Device Anisette（完全本地跑，不经过任何远程服务器）</b></p>
+  <p class="mono">SideStore 0.7.0-alpha 内置了这个功能。它在<b>你手机本地</b>模拟出 Apple 要求的设备身份，
+  因此<b>根本不碰远程 Anisette 服务器</b>——而 -29004 恰恰是远程服务器返回的设备身份对不上导致的。</p>
+  <ol class="steps">
+    <li><b>SideStore › 设置 › 高级 › User Customizations</b></li>
+    <li>找到 <b>ANISETTE</b> 区域 → 打开 <b>On-Device Anisette</b> 开关</li>
+    <li>会提示<b>重启 App</b> → 确认</li>
+    <li>重新回到登录界面，再登录一次</li>
+  </ol>
+  <div class="card blue" style="margin:12px 0 0">
+    <p class="mono">📌 <b>怎么判断有没有生效？</b> 打开 <b>设置 › 高级 › User Customizations</b>，
+    <b>On-Device Anisette</b> 显示为开启状态即为生效。开启后登录不再需要选 Anisette 服务器。</p>
+  </div>
+</div>
+
+<div class="card">
+  <p><b>如果开启 On-Device Anisette 后仍报错，按顺序试：</b></p>
+  <ol class="steps">
+    <li><b>先重置 adi.pb</b>：<b>SideStore › 设置 › Anisette Servers › Reset adi.pb</b>，
+    然后<b>完全退出 SideStore</b>（上滑杀掉，不是切后台）再打开</li>
+    <li><b>同步服务器头</b>：<b>设置 › User Customizations › Anisette Client Configuration</b> →
+    往下滑到底部 → 找到 <b>REMOTE SERVER SYNC</b> 区域 → 点右侧 <b>Fetch</b> 按钮 →
+    再点下方 <b>Save as Overrides</b></li>
+    <li><b>换 Anisette 服务器</b>：<b>设置 › Anisette Servers</b> 里逐个试。
+    列表里有 <b>kind 2</b>（新协议）和 <b>kind 0</b>（旧协议）两类，
+    优先试带 <b>new</b> 的，其次 <b>jkcoxson</b>、<b>SideStore (.app)</b></li>
+    <li><b>退出账号重登</b>：<b>设置 › 账户 › 退出登录</b>，再重新登录一次</li>
+    <li><b>仍不行就换一台热点</b>：公司网络的出口 IP 可能被苹果风控盯上了</li>
+  </ol>
+  <div class="card warn" style="margin:12px 0 0">
+    <p class="mono"><b>⚠️ 别做的事：</b>别因为这个错就换 Apple ID。换号后 Team 变了，
+    iOS 会拒绝安装「自动记账」（"无法验证 App"），你的账本数据也接不上。<br>
+    同样别连着重试——503 和 -29004 都可能触发苹果的限流，<b>等 5～15 分钟</b>再试。</p>
+  </div>
+</div>
+
+<div class="card">
+  <p class="mono"><b>📎 同型号先例</b>：社区里有与你<b>完全相同</b>的案例——
+  iOS 27.2.1 + SideStore 登录 -29004，解法同样是走 On-Device Anisette 那条路。
+  官方 issue #1263 也确认该问题已在 0.6.4 之后的版本修复。</p>
 </div>
 
 <h2><span class="n">5</span>装 SideStore</h2>
@@ -245,6 +300,7 @@
   <table class="tbl">
     <tr><th>现象</th><th>怎么办</th></tr>
     <tr><td>下载的 Loopback.conf 打不开 / 显示成文本</td><td>用 GitHub Release 那个按钮（<code>attachment</code> 头）。还是不行就下 <code>Loopback.zip</code></td></tr>
+    <tr><td><b>Auth error -29004</b><br>environment mismatch</td><td><b>开启 On-Device Anisette</b>（设置 › 高级 › User Customizations › ANISETTE 区域）。详见第 4.5 节</td></tr>
     <tr><td><code>until: command not found</code></td><td>a-Shell mini 不支持复合语句。用本页的单行管道命令</td></tr>
     <tr><td><code>curl: (7) Failed to connect</code> 到 10.8.68.11</td><td>公司网络的客户端隔离，手机到不了 Mac。改用本页的公网直链</td></tr>
     <tr><td>下载一直转圈 / 超时</td><td>公司网络限速 GitHub。换个热点，或走 AirDrop 备用方案</td></tr>
