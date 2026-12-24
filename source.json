@@ -1,7 +1,7 @@
 {
   "name": "自动记账 · 自建源",
   "identifier": "com.sc.autoledger.source",
-  "sourceURL": "https://cdn.jsdelivr.net/gh/sc-SCheng/autoledger-source@main/source.json",
+  "sourceURL": "https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/source.json",
   "iconURL": "",
   "userinfo": {},
   "apps": [
@@ -18,8 +18,8 @@
       "versionDescription": "支付后双击手机背面即可自动记账。本地 Vision OCR 识别，完全离线，数据只存在你自己的手机里，随时可导出 CSV。",
       "description": "支付后双击手机背面即可自动记账。本地 Vision OCR 识别，完全离线，数据只存在你自己的手机里，随时可导出 CSV。",
       "localizedDescription": "支付后双击手机背面即可自动记账。本地 Vision OCR 识别，完全离线，数据只存在你自己的手机里，随时可导出 CSV。",
-      "downloadURL": "https://cdn.jsdelivr.net/gh/sc-SCheng/autoledger-source@main/AutoLedger-unsigned.ipa",
-      "url": "https://cdn.jsdelivr.net/gh/sc-SCheng/autoledger-source@main/AutoLedger-unsigned.ipa",
+      "downloadURL": "https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/AutoLedger-unsigned.ipa",
+      "url": "https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/AutoLedger-unsigned.ipa",
       "size": 353533,
       "sha256": "614a9ba9bf172a63cd68b80f1505168eb981b476d945922aba99b61b083f9e6e",
       "versions": [
@@ -27,8 +27,8 @@
           "version": "1.0",
           "absoluteVersion": "1.0",
           "date": "2026-12-24T04:00:00Z",
-          "downloadURL": "https://cdn.jsdelivr.net/gh/sc-SCheng/autoledger-source@main/AutoLedger-unsigned.ipa",
-          "url": "https://cdn.jsdelivr.net/gh/sc-SCheng/autoledger-source@main/AutoLedger-unsigned.ipa",
+          "downloadURL": "https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/AutoLedger-unsigned.ipa",
+          "url": "https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/AutoLedger-unsigned.ipa",
           "size": 353533,
           "sha256": "614a9ba9bf172a63cd68b80f1505168eb981b476d945922aba99b61b083f9e6e",
           "localizedDescription": "支付后双击手机背面即可自动记账。本地 Vision OCR 识别，完全离线，数据只存在你自己的手机里，随时可导出 CSV。"
