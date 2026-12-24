@@ -165,6 +165,10 @@
       <p class="mono"><b>⚠️ 注意：jsDelivr 链接里的 <code>@main</code> 不能改成 <code>@v1.0</code> 或 <code>@1.0</code>。</b>
       那两个写法实测一律 <b>404</b>——因为 tag v1.0 指向的是早期版本，那时仓库里只有 3 个文件，
       没有 <code>Loopback.conf</code>、<code>install-fast.sh</code> 这些。</p>
+      <p class="mono"><b>📊 实测稳定性</b>（各测 4 次）：
+      jsDelivr <b>4/4 成功</b>（0.97～1.15 秒），
+      GitHub Release <b>3/4 成功</b>（有 1 次挂起）。
+      所以<b>首选 jsDelivr</b>，Release 作为兜底。</p>
     </div>
     <p class="mono">还不行就换手机热点再试。公司网络限 GitHub 是常见情况。</p>
   </details>
