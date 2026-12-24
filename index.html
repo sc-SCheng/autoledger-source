@@ -165,7 +165,7 @@ https://ani2.stikstore.app</code></pre>
   <p class="mono">底部进度面板会依次走三步：</p>
   <div class="tap"><b>①</b> 下载 SideStore.ipa（约 20 秒）</div>
   <div class="tap"><b>②</b> 签名并安装到手机（约 2 分钟，需要申请开发证书）</div>
-  <div class="tap"><b>③</b> <b>自动写入 pairing file</b>（约 10 秒）—— 这是 iloader 比手机端省事的关键</div>
+  <div class="tap"><b>③</b> <b>自动写入 pairing file</b>（约 10 秒）—— 这是 iloader 比手机端省事的关键<br><b style="color:#c2410c">⚠️ 但它<b>可能静默失败</b>（见下方 ④.5）</b></b></div>
   <div class="card danger" style="margin:12px 0 0">
     <p class="mono"><b>⚠️ 全程别拔线、别锁屏。</b>第 ② 步失败常见原因：</p>
     <ul class="mono" style="margin:6px 0 0 18px">
@@ -176,6 +176,38 @@ https://ani2.stikstore.app</code></pre>
       改用 iloader 的 <b>Import IPA</b> 手动导入本项目的
       <code>AutoLedger-unsigned.ipa</code>，或换 Xcode 路线</li>
     </ul>
+  </div>
+</div>
+
+<div class="card" style="border-left:4px solid #c2410c">
+  <h3>④.5 修复 pairing file（报错「could not determine this device's UDID」时必做）</h3>
+  <p>iloader 写 pairing file 时，是按<b>安装代理上报的 bundle id</b> 去匹配 App 的。
+  而它重签过的 SideStore 叫 <code>com.SideStore.SideStore.7UN5BW9N77</code>（带 Team ID 后缀），
+  <b>名字对不上 → 放置静默失败</b>。表现就是登录成功后弹窗：</p>
+  <pre><code>SideStore could not determine this device's UDID.
+Please replace your pairing using iloader.</code></pre>
+  <p class="mono">手动补一份即可（<b>两种任选其一</b>）：</p>
+  <div class="card" style="margin:12px 0 0">
+    <p class="mono"><b>方式 1 · 手机浏览器下载（不需要电脑连手机）</b></p>
+    <p class="mono">① 用 Safari 打开下面链接，下载 <code>pairing_enc.zip</code>：</p>
+    <pre><code>https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/pairing_enc.zip</code></pre>
+    <p class="mono">② 在「文件」App 里长按 zip → <b>解压缩</b>，密码：<code>autoledger2026</code></p>
+    <p class="mono">③ 打开 SideStore → <b>设置 › 高级 › Pairing File › Import</b> → 选刚解出来的
+    <code>PairingFile_RemoteRP.plist</code></p>
+    <p class="mono">④ 若弹「Protocol Mismatch」，选 <b>Switch</b>（切到 rppairing）</p>
+  </div>
+  <div class="card" style="margin:12px 0 0">
+    <p class="mono"><b>方式 2 · 电脑连手机后自动修（Mac 端一条命令）</b></p>
+    <p class="mono">把 pairing 文件放进手机 SideStore 容器的 <code>Documents/</code>，
+    再写 3 个偏好键并重启 <code>cfprefsd</code>（iOS 会缓存偏好，不重启不生效）：</p>
+    <pre><code>security find-generic-password -s "iloader" \
+  -a "rppairing1.1_file_&lt;设备UDID&gt;" -w | base64 -D > /tmp/PairingFile_RemoteRP.plist
+xcrun devicectl device copy to --device &lt;UDID&gt; --domain-type appDataContainer \
+  --domain-identifier com.SideStore.SideStore.&lt;TeamID&gt; \
+  --source /tmp/PairingFile_RemoteRP.plist --destination "Documents/PairingFile_RemoteRP.plist"</code></pre>
+    <p class="mono">偏好里再设 <code>activePairingProtocol</code> / <code>preferredPairingProtocol</code>
+    = <code>rppairing</code>、<code>isPairingReset</code> = <code>false</code>，
+    顺序是 <b>先杀 App → 改文件 → 再杀 cfprefsd</b>（否则 App 退出时会把旧偏好写回磁盘）。</p>
   </div>
 </div>
 
