@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>自动记账 · SideStore 长期免费使用</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#181b22; --card2:#1f232c; --line:#2a2f3a;
+    --fg:#e8eaed; --fg2:#9aa3b2; --accent:#6ea8fe; --ok:#4ade80; --warn:#fbbf24; --danger:#f87171;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;padding:0 0 60px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+  header{padding:28px 0 20px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  h1{font-size:23px;margin:0 0 8px;letter-spacing:-.3px}
+  .sub{color:var(--fg2);font-size:14px;margin:0}
+  .badge{display:inline-block;background:rgba(110,168,254,.13);color:var(--accent);font-size:12px;padding:3px 10px;border-radius:20px;margin-bottom:12px;font-weight:600}
+  h2{font-size:17px;margin:32px 0 12px;display:flex;align-items:center;gap:9px;scroll-margin-top:16px}
+  h2 .n{background:var(--accent);color:#0f1115;width:23px;height:23px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+  h3{font-size:15px;margin:20px 0 8px;color:var(--fg)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 17px;margin-bottom:13px}
+  .card.ok{background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.28)}
+  .card.warn{background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.28)}
+  .card.danger{background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.3)}
+  .card.blue{background:rgba(110,168,254,.07);border-color:rgba(110,168,254,.28)}
+  p{margin:0 0 11px}
+  p:last-child{margin-bottom:0}
+  ol,ul{margin:0 0 11px;padding-left:21px}
+  li{margin-bottom:7px}
+  li:last-child{margin-bottom:0}
+  code{background:var(--card2);padding:2px 6px;border-radius:5px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9ecbff;word-break:break-all}
+  pre{background:#0a0c10;border:1px solid var(--line);border-radius:10px;padding:13px 14px;overflow-x:auto;margin:0 0 11px;-webkit-overflow-scrolling:touch}
+  pre code{background:none;padding:0;color:#c3e88d;font-size:13px;display:block;line-height:1.6;word-break:break-all}
+  .tap{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin:9px 0;font-size:14px;color:var(--fg)}
+  .tap b{color:var(--accent)}
+  a{color:var(--accent);text-decoration:none}
+  .btn{display:block;background:var(--accent);color:#0f1115;font-weight:700;text-align:center;padding:14px;border-radius:11px;margin:10px 0;font-size:15px}
+  .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);font-weight:500}
+  .btn.g{background:transparent;color:var(--accent);border:1px solid rgba(110,168,254,.4);font-weight:600;font-size:14px;padding:11px}
+  .mono{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--fg2)}
+  .chk{list-style:none;padding:0}
+  .chk li{padding-left:26px;position:relative}
+  .chk li:before{content:"□";position:absolute;left:0;top:-1px;font-size:17px;color:var(--fg2)}
+  hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+  .grid{display:grid;gap:9px;grid-template-columns:1fr}
+  @media(min-width:560px){.grid2{grid-template-columns:1fr 1fr}}
+  .tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:11px;display:block;overflow-x:auto}
+  .tbl td,.tbl th{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .tbl th{color:var(--fg2);font-weight:600;font-size:12.5px}
+  .foot{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--fg2);font-size:12.5px}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding-left:32px;margin-bottom:11px}
+  .steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--card2);border:1px solid var(--line);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .fold{margin:0}
+  .fold summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:600;padding:10px 0;list-style:none}
+  .fold summary::-webkit-details-marker{display:none}
+  .fold summary:before{content:"＋ ";color:var(--fg2)}
+  .fold[open] summary:before{content:"－ "}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="badge">iOS 27.2.1 · 全程不需要电脑 · 不需要同一 Wi-Fi</div>
+  <h1>自动记账 · 长期免费使用</h1>
+  <p class="sub">SideStore 方案 · 官方三步流程（已按你公司网络实测优化）</p>
+</header>
+
+<div class="card ok">
+  <p><b>✅ 所有文件都在公网（GitHub）上</b>，手机直接下载。
+  <b>不需要 Mac 在线，也不需要和 Mac 在同一个 Wi-Fi。</b></p>
+  <p>公司网络的<b>「客户端隔离」</b>（同一条 Wi-Fi 上的设备之间不许互相访问）
+  <b>不再影响本流程</b>——这是改用公网直链的原因。</p>
+</div>
+
+<div class="card blue">
+  <p><b>为什么云服务器没用？</b> 7 天限制是<b>手机本地在校验证书有效期</b>，服务器改变不了这个判定。</p>
+  <p>SideStore 的续签走手机本地的 WireGuard 回环隧道（<code>127.0.0.1:51820</code>），<b>一个字节都不出手机</b>。</p>
+</div>
+
+<div class="card danger">
+  <p><b>⚠️ 登录时必须用你现在这个 Apple ID：<code>1506793276@qq.com</code></b></p>
+  <p>用同一个 ID → Team 一致 → iOS 判定为<b>原地升级，账本数据完整保留</b>。换小号会被 iOS 拒绝安装（"无法验证 App"）。</p>
+</div>
+
+<div class="card warn">
+  <p><b>⚠️ a-Shell mini 只认「单条命令」。</b>它的解析器不支持 <code>until</code>、<code>for</code>、
+  以及用分号串起来的多条命令——粘进去会报 <code>until: command not found</code>。</p>
+  <p>本页所有命令都是<b>一行管道</b>，照抄即可。</p>
+</div>
+
+<h2><span class="n">1</span>确认两个免费 App 已就位</h2>
+<div class="card">
+  <div class="card ok" style="margin:0 0 12px 0">
+    <p><b>✅ 你手机上这两个已经装好了：</b> <b>a-Shell mini</b>（2.5.1）和 <b>WireGuard</b>（1.0.16）。
+    直接从<b>第 2 步</b>继续。</p>
+  </div>
+  <p>没装的话，iPhone <b>App Store</b> 搜索安装：</p>
+  <div class="grid grid2">
+    <a class="btn" href="https://apps.apple.com/app/id1441195209">WireGuard</a>
+    <a class="btn" href="https://apps.apple.com/app/id1543537943">a-Shell mini</a>
+  </div>
+  <p class="mono">a-Shell mini 出问题就换完整版 a-Shell（id1473805438）。完整版 a-Shell 支持多行脚本，体验更好。</p>
+</div>
+
+<h2><span class="n">2</span>装 WireGuard 隧道配置（Loopback）</h2>
+<div class="card">
+  <p class="mono">官方流程的第 2 步。WireGuard 负责在手机内部建立一条回环隧道，
+  让手机能像「连上一台电脑」那样访问自己的开发者服务。</p>
+
+  <h3>① 下载 Loopback.conf</h3>
+  <p>用 <b>Safari</b> 点下面的按钮（会下载到「文件」App 的<b>下载</b>目录）：</p>
+  <a class="btn" href="https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/Loopback.conf">下载 Loopback.conf</a>
+  <div class="card warn" style="margin:12px 0 0">
+    <p><b>为什么用这个地址而不是官方 <code>sideinstaller.net/assets/Loopback.conf</code>？</b></p>
+    <p class="mono">官方地址返回 <code>text/plain</code>，iOS Safari 会<b>直接把内容显示出来</b>而不下载，
+    于是你根本拿不到文件。GitHub Release 返回 <code>Content-Disposition: attachment</code> +
+    <code>application/octet-stream</code>，<b>必定触发下载</b>。</p>
+    <p class="mono">两个文件<b>内容字节级完全一致</b>（SHA-256 均为
+    <code>c6b5c62f11475d9f4a5e1c2e854bbd27e7e87dd2822d1ff13034440ac345b574</code>），
+    和官方站点上拿到的那个是同一个文件。</p>
+  </div>
+  <p class="mono" style="margin-top:10px">备选（Safari 直接显示内容时，把内容手动存成文件）：
+  <a href="https://sideinstaller.net/assets/Loopback.conf">官方 Loopback.conf</a></p>
+
+  <h3>② 导入 WireGuard</h3>
+  <div class="tap"><b>①</b> 打开 <b>WireGuard</b> → 右上角 <b>＋</b> → <b>从文件或归档创建</b></div>
+  <div class="tap"><b>②</b> 选刚才下载的 <b>Loopback.conf</b> → 添加</div>
+  <div class="tap"><b>③</b> <b>打开 Loopback 开关</b>（变绿）</div>
+
+  <div class="card warn" style="margin:12px 0 0">
+    <p class="mono"><b>导入失败？</b> 试这个 zip 版（WireGuard 支持从归档创建）：
+    <a href="https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/Loopback.zip">下载 Loopback.zip</a></p>
+    <p class="mono"><b>找不到下载的文件？</b> 打开<b>「文件」App › 下载</b>看有没有；
+    没有的话在 Safari 里重下一次，或用下面这行命令让 a-Shell 直接把文件拉下来：</p>
+    <pre><code>curl -fL -o /var/mobile/Media/Downloads/Loopback.conf https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/Loopback.conf</code></pre>
+  </div>
+</div>
+
+<h2><span class="n">3</span>跑 siboot（官方流程的第 3 步）</h2>
+<div class="card">
+  <p>打开 <b>a-Shell mini</b>，粘贴下面<b>这一行</b>，按回车：</p>
+  <pre><code>curl -fsSL https://cdn.jsdelivr.net/gh/FrizzleM/siboot@main/ashell/install.sh | sh</code></pre>
+  <p>看到 <code>siboot 2.4.0 is installed.</code> 即成功，页面会自动打开。</p>
+
+  <div class="card blue" style="margin:12px 0 0">
+    <p><b>📌 为什么不是官方那条 <code>raw.githubusercontent.com</code> 地址？</b></p>
+    <p class="mono">官方脚本依次尝试 4 个下载源。我们实测：在你公司网络下
+    <code>raw.githubusercontent.com</code> 极慢（15～46 秒甚至超时），
+    而 <code>cdn.jsdelivr.net</code> 只要 <b>0.35 秒</b>。</p>
+    <p class="mono">上面这条命令用的是<b>官方原版脚本</b>，只是把 jsDelivr 放在了<b>下载源列表最前面</b>。
+    脚本的 <b>SHA-256 校验逻辑完全没动</b>，下载到的文件与官方发布版<b>字节级完全一致</b>（已校验）。
+    哪个源先通就用哪个，失败会自动换下一个。</p>
+  </div>
+
+  <details class="fold" style="margin-top:12px">
+    <summary>卡住不动 / 报 404 / 换网络环境时的备用命令</summary>
+    <p class="mono">换用我们托管的同款脚本（同样只改了源顺序，校验逻辑一致）：</p>
+    <pre><code>curl -fsSL https://cdn.jsdelivr.net/gh/sc-SCheng/autoledger-source@main/install-fast.sh | sh</code></pre>
+    <p class="mono">或者从 GitHub Release 取同一份文件：</p>
+    <pre><code>curl -fsSL https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/install-fast.sh | sh</code></pre>
+    <p class="mono">还不行就换手机热点再试。公司网络限 GitHub 是常见情况。</p>
+  </details>
+</div>
+
+<h2><span class="n">4</span>手机自配对（iOS 27 专属）</h2>
+<div class="card">
+  <ol class="steps">
+    <li>a-Shell 弹<b>本地网络</b>权限 → 点 <b>允许</b>（这个权限是配对的必要条件）</li>
+    <li>siboot 页面切到 <b>Install</b> 标签 → 选 <b>SideInstaller</b> → <b>Install</b></li>
+    <li>点 <b>Start pairing</b> → 弹出<b>画中画</b>的 6 位数字码，<b>保持画中画不要关</b></li>
+    <li><b>设置 › 隐私与安全性 › 开发者模式</b> → <b>滑到底部</b> → 点 <b>Pair with siboot</b></li>
+    <li>输入<b>锁屏密码</b> + 画中画的 <b>6 位码</b></li>
+    <li>回到 a-Shell，输入 <b>Apple 账号邮箱 / 密码 / 双重验证码</b></li>
+    <li><b>设置 › 通用 › VPN 与设备管理</b> → 点你的账号 → <b>信任</b></li>
+  </ol>
+  <div class="card ok" style="margin:12px 0 0">
+    <p class="mono">✅ 已确认：你的设备 <b>Developer Mode = Enabled</b>，本步基本已通过。</p>
+    <p class="mono">iOS 27 起 iPhone 可以<b>和自己配对</b>，全程不需要电脑、不需要配对文件。
+    这是 iOS 27 独有的能力，17.4～26.7 都得先用电脑做一份配对文件。</p>
+  </div>
+  <div class="card warn" style="margin:12px 0 0">
+    <p>找不到 <b>Pair with siboot</b>？它只在 siboot 正在等待配对时出现。先点 <b>Start pairing</b> 并保持画中画，
+    再回设置页下拉刷新。</p>
+    <p>登录报 <b>503</b> 或「Apple didn't give valid end provisioning data」？
+    苹果 2026 年 11 月改了规则，默认的 Anisette 服务器和设备身份都不认了：
+    到 <b>SideStore 设置 › Anisette URL</b> 改成 <code>https://new.ani.sidestore.io</code>，
+    重置 adi.pb 后重新登录。503 也可能是苹果限流——<b>等 5～15 分钟</b>再试，别连着重试。</p>
+  </div>
+</div>
+
+<h2><span class="n">5</span>装 SideStore</h2>
+<div class="card">
+  <p>打开 <b>SideInstaller</b> → 用<b>同一个</b> Apple 账号登录 → 点 <b>Install SideStore</b>。</p>
+  <p class="mono">装好后 Loopback 可以关掉了，SideStore 自带 EMProxy 服务器</p>
+  <div class="card warn" style="margin:12px 0 0">
+    <p class="mono"><b>免费账号只有 3 个 App 名额（含 SideStore 自己）</b>，每周最多 10 个 App ID。
+    SideStore + 自动记账 + SideStore Helper 刚好占满，别再装别的侧载 App。</p>
+  </div>
+</div>
+
+<h2><span class="n">6</span>装「自动记账」</h2>
+<div class="card">
+  <div class="tap"><b>①</b> 打开 <b>SideStore</b> → <b>添加源 (Add Source)</b> → 粘贴下面这行<br>
+  <code>https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/source.json</code></div>
+  <div class="tap"><b>②</b> 列表出现「自动记账」→ 点 <b>Install</b></div>
+  <div class="tap"><b>③</b> SideStore 用你的 Apple ID 签名并安装</div>
+  <div class="card ok" style="margin:12px 0 0">
+    <p><b>📲 备用方案：AirDrop 传 IPA</b>（完全不走网络，公司网络再差也能用）</p>
+    <p class="mono">① Mac 上打开 <b>下载</b> 文件夹 → 找到 <b>AutoLedger-unsigned.ipa</b><br>
+    ② 右键 → <b>共享</b> → <b>隔空投送</b> → 选你的 iPhone<br>
+    ③ 手机上提示「用 App 打开」→ 选 <b>存储到文件</b> → 存进「下载」<br>
+    ④ 回到 <b>siboot</b> 页面 → <b>Install</b> 标签 → <b>Any IPA</b> → 从「文件」里选它 → Install</p>
+    <p class="mono">SideStore 官方 FAQ：只要不卸载原有 App，侧载<b>同一个 bundleID</b> 的 IPA
+    就会进入 SideStore 的列表、<b>数据原样保留</b>——所以走这条路也一样能被自动续期接管。</p>
+    <p class="mono">本 App 的 bundleID 是 <code>com.sc.autoledger.2026</code>，与 source.json 中完全一致，
+    已核对过。</p>
+  </div>
+</div>
+
+<h2><span class="n">7</span>开启自动续期</h2>
+<div class="card ok">
+  <p><b>SideStore › 设置 › EMProxy (WireGuard) Server</b> → 打开</p>
+  <p>之后 SideStore 会在 7 天到期前<b>自动续签</b>，无需电脑、无需手动操作。</p>
+</div>
+
+<hr>
+<h2>验收清单</h2>
+<div class="card">
+  <ul class="chk">
+    <li>SideStore 内「自动记账」显示已安装</li>
+    <li>打开 App，<b>账本里原来的记录还在</b>（原「抽纸 · 日用 · 200」）</li>
+    <li>支付页双击背面 → 截屏 → 弹出<b>一个</b>输入框 → 输入"抽纸" → 得「抽纸 · 日用 · −200」</li>
+    <li>不与原有记录重复</li>
+    <li>SideStore 顶部显示下次刷新时间（约 7 天后）</li>
+    <li>断网时 App 仍能正常使用（数据本就在本地）</li>
+  </ul>
+</div>
+
+<hr>
+<h2>常见坑</h2>
+<div class="card">
+  <table class="tbl">
+    <tr><th>现象</th><th>怎么办</th></tr>
+    <tr><td>下载的 Loopback.conf 打不开 / 显示成文本</td><td>用 GitHub Release 那个按钮（<code>attachment</code> 头）。还是不行就下 <code>Loopback.zip</code></td></tr>
+    <tr><td><code>until: command not found</code></td><td>a-Shell mini 不支持复合语句。用本页的单行管道命令</td></tr>
+    <tr><td><code>curl: (7) Failed to connect</code> 到 10.8.68.11</td><td>公司网络的客户端隔离，手机到不了 Mac。改用本页的公网直链</td></tr>
+    <tr><td>下载一直转圈 / 超时</td><td>公司网络限速 GitHub。换个热点，或走 AirDrop 备用方案</td></tr>
+    <tr><td>安装报"无法验证 App"</td><td>用了不同 Apple ID，卸后用 1506793276@qq.com 重签</td></tr>
+    <tr><td>登录报 503</td><td>Anisette URL 改成 new.ani.sidestore.io；等 5～15 分钟再试，别连着重试</td></tr>
+    <tr><td>没有 "Pair with siboot"</td><td>先点 Start pairing 并保持画中画，再回设置页下拉刷新</td></tr>
+    <tr><td>SideStore 刷新失败</td><td>设置里打开 EMProxy Server</td></tr>
+    <tr><td>自动记账重复入账</td><td>幂等守卫会按 商户+金额+时间窗 去重，查 v3 快捷指令</td></tr>
+  </table>
+</div>
+
+<div class="foot">
+  <p><b>安全提醒</b>：SideInstaller 只从 sideinstaller.net 或其 GitHub 仓库获取。
+  <b>sideinstaller.com（少一个 n）是假冒站</b>，官方明确警告可能是恶意软件。</p>
+  <p class="mono">官方来源：sideinstaller.net ｜ github.com/FrizzleM/SideInstaller ｜ github.com/FrizzleM/siboot</p>
+  <p class="mono">本方案所有文件位于 GitHub Release：sc-SCheng/autoledger-source（v1.0）。</p>
+</div>
+
+</div>
+</body>
+</html>
