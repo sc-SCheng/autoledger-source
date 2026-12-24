@@ -203,65 +203,108 @@
 
 <h2><span class="n">4.5</span>报错 <code>-29004</code> 的专门解法</h2>
 <div class="card danger">
-  <p><b>报错长这样：</b></p>
-  <pre><code>Failed to log in to Apple ID
+  <p><b>报错长这样（SideInstaller 里）：</b></p>
+  <pre><code>在全部 9 个 anisette 服务器上登录 Apple ID 失败。
 └ Auth error -29004: This action could not be completed
   due to possible environment mismatch.</code></pre>
-  <p><b>这跟你的 Apple ID 无关，跟密码无关，也不是网络问题。</b>
+  <p><b>这跟你的 Apple ID、密码、网络都无关。</b>
   它是 <b>Anisette</b>（苹果的「设备身份」模拟）环节对不上号——
-  远程 Anisette 服务器返回的身份标识和苹果那边预期的对不上。</p>
+  苹果在<b>检查密码之前</b>就拒收 anisette 服务器提交上来的设备指纹。</p>
 </div>
 
 <div class="card ok">
-  <p><b>✅ 首选解法：开启 On-Device Anisette（完全本地跑，不经过任何远程服务器）</b></p>
-  <p class="mono">SideStore 0.7.0-alpha 内置了这个功能。它在<b>你手机本地</b>模拟出 Apple 要求的设备身份，
-  因此<b>根本不碰远程 Anisette 服务器</b>——而 -29004 恰恰是远程服务器返回的设备身份对不上导致的。</p>
+  <p><b>✅ 解法一（最快）：在 SideInstaller 里手动换一个 Anisette 服务器</b></p>
+  <p class="mono">SideInstaller 2.6.0 自带的错误提示里就写着这句官方解法：
+  「请稍后再试，<b>在『设置 › Anisette 服务器』中换一个服务器</b>，或检查 SideInstaller 是否有更新。」</p>
   <ol class="steps">
-    <li><b>SideStore › 设置 › 高级 › User Customizations</b></li>
-    <li>找到 <b>ANISETTE</b> 区域 → 打开 <b>On-Device Anisette</b> 开关</li>
-    <li>会提示<b>重启 App</b> → 确认</li>
-    <li>重新回到登录界面，再登录一次</li>
+    <li>打开 <b>SideInstaller › 设置</b>，往下找到 <b>Anisette 服务器</b> 这一项</li>
+    <li>点进去，<b>不要选 Auto</b>（Auto 会依次试 9 个，全试完才报错），
+    直接<b>选一个具体的服务器</b>再试</li>
+    <li><b>推荐按这个顺序试</b>：<code>SideStore (New)</code>（new.ani.sidestore.io）
+    → <code>ani3.stikstore.app</code> → <code>ani2.stikstore.app</code>
+    → <code>jkcoxson</code> 系列</li>
+    <li>选好之后回到登录，<b>等 5～15 分钟</b>再试一次（苹果限流需要冷却）</li>
   </ol>
   <div class="card blue" style="margin:12px 0 0">
-    <p class="mono">📌 <b>怎么判断有没有生效？</b> 打开 <b>设置 › 高级 › User Customizations</b>，
-    <b>On-Device Anisette</b> 显示为开启状态即为生效。开启后登录不再需要选 Anisette 服务器。</p>
+    <p class="mono">📌 <b>为什么推荐这个顺序（我们逐个实测过 /v3/client_info）：</b><br>
+    <code>new.ani.sidestore.io</code> 声明的是 <code>&lt;MacBookPro13,3&gt; &lt;Mac OS X;10.12.6&gt;</code>
+    —— macOS 10.12 <b>低于 10.13</b>，SideInstaller 会<b>自动替换</b>成当前 Mac 的正确写法
+    <code>&lt;MacBookPro18,3&gt; &lt;Mac OS X;26.6&gt;</code>，这是苹果唯一放行的拼写。<br>
+    <code>mac-ani.jkcoxson.com</code> 声明的是 <code>&lt;macOS;27.0&gt;</code>，
+    拼写是 <b>macOS</b>，苹果自 2026-11-20 起对这种写法一律返回 <b>HTTP 503</b>，所以排后面。</p>
   </div>
 </div>
 
 <div class="card">
-  <p><b>如果开启 On-Device Anisette 后仍报错，按顺序试：</b></p>
+  <p><b>🔁 解法二：换一台手机热点 / 换个网络出口</b></p>
+  <p class="mono">你的公司网络是<b>共享出口 IP</b>，多人共用同一个公网地址。
+  苹果对某些出口 IP 会限流，表现为「所有 anisette 服务器都失败」——
+  这正是你截图里「在全部 9 个 anisette 服务器上登录失败」的形态。</p>
   <ol class="steps">
-    <li><b>先重置 adi.pb</b>：<b>SideStore › 设置 › Anisette Servers › Reset adi.pb</b>，
-    然后<b>完全退出 SideStore</b>（上滑杀掉，不是切后台）再打开</li>
-    <li><b>同步服务器头</b>：<b>设置 › User Customizations › Anisette Client Configuration</b> →
-    往下滑到底部 → 找到 <b>REMOTE SERVER SYNC</b> 区域 → 点右侧 <b>Fetch</b> 按钮 →
-    再点下方 <b>Save as Overrides</b></li>
-    <li><b>换 Anisette 服务器</b>：<b>设置 › Anisette Servers</b> 里逐个试。
-    列表里有 <b>kind 2</b>（新协议）和 <b>kind 0</b>（旧协议）两类，
-    优先试带 <b>new</b> 的，其次 <b>jkcoxson</b>、<b>SideStore (.app)</b></li>
-    <li><b>退出账号重登</b>：<b>设置 › 账户 › 退出登录</b>，再重新登录一次</li>
-    <li><b>仍不行就换一台热点</b>：公司网络的出口 IP 可能被苹果风控盯上了</li>
+    <li>手机开<b>个人热点</b>（或连你自己的手机流量）</li>
+    <li>再回到 SideInstaller 登录</li>
+  </ol>
+  <p class="mono">⚠️ 注意：<b>手机热点不能替代 Loopback</b>。
+  SideInstaller 2.6.0 安装 App 时仍需要 <b>WireGuard 的 Loopback 隧道</b>（免 VPN 是 2.7.0 的新特性，尚未发布）。</p>
+</div>
+
+<div class="card">
+  <p><b>🧰 解法三：绕开 SideInstaller，用 siboot 直接装（手机本地闭环）</b></p>
+  <p class="mono">如果你不想跟 anisette 服务器较劲，<b>siboot 自带一整套 anisette + 签名 + 安装能力</b>，
+  全部跑在手机本地，不需要远程 anisette 服务器参与登录。</p>
+  <ol class="steps">
+    <li>a-Shell mini 里装 siboot（<a class="lnk" href="#step4">回到第 4 步</a>）</li>
+    <li>siboot 打开后 → <b>Settings › Anisette Server</b> 选 <code>SideStore (New)</code></li>
+    <li>siboot 的 <b>Install</b> 页面 → 装 <code>SideStore.ipa</code></li>
+    <li>装好后 SideStore 用<b>On-Device Anisette</b>（本地模拟）登录，
+    就彻底不依赖远程 anisette 服务器了</li>
+  </ol>
+  <div class="card warn" style="margin:12px 0 0">
+    <p class="mono">📌 <b>SideStore 里这两步别做反</b>（社区里很多人踩过）：<br>
+    ① <b>On-Device Anisette 要「关掉」</b>，不是打开——苹果 2026-10-21 起拒收
+    Android ADI 库的身份（-80046），On-Device 用的是 Android 库。<br>
+    ② Anisette 服务器要选<b>带 new 的</b>（macOS ADI 库），并关掉 <b>Enable Auto Rotation</b>。</p>
+  </div>
+</div>
+
+<div class="card">
+  <p><b>📌 顺序建议（按成功率高、耗时短排）</b></p>
+  <ol class="steps">
+    <li><b>先换热点</b>（30 秒，最可能直接解决——共享出口 IP 被限流）</li>
+    <li>再在 <b>设置 › Anisette 服务器</b> 里指定 <code>SideStore (New)</code>，冷却 5～15 分钟后重试</li>
+    <li>还不行 → 走 <b>siboot 路线</b>（解法三），彻底不碰远程 anisette</li>
   </ol>
   <div class="card warn" style="margin:12px 0 0">
     <p class="mono"><b>⚠️ 别做的事：</b>别因为这个错就换 Apple ID。换号后 Team 变了，
     iOS 会拒绝安装「自动记账」（"无法验证 App"），你的账本数据也接不上。<br>
-    同样别连着重试——503 和 -29004 都可能触发苹果的限流，<b>等 5～15 分钟</b>再试。</p>
+    同样别连着重试——503 和 -29004 都可能触发苹果的限流，<b>等 5～15 分钟</b>再试。<br>
+    另外：<b>你的 WireGuard 和 a-Shell 是用英区账号（2641777293@qq.com）从 App Store 下的</b>，
+    这不影响侧载——侧载用的是<b>你自己的开发者账号</b>，两者互不冲突。</p>
   </div>
 </div>
 
 <div class="card">
   <p class="mono"><b>📎 同型号先例</b>：社区里有与你<b>完全相同</b>的案例——
-  iOS 27.2.1 + SideStore 登录 -29004，解法同样是走 On-Device Anisette 那条路。
-  官方 issue #1263 也确认该问题已在 0.6.4 之后的版本修复。</p>
+  iOS 27.2.1 + SideStore 登录 -29004，解法同样是走 <b>On-Device Anisette</b> 那条路
+  （在 SideStore 里是<b>关掉</b>它，见上方提示）。</p>
 </div>
 
 <h2><span class="n">5</span>装 SideStore</h2>
 <div class="card">
   <p>打开 <b>SideInstaller</b> → 用<b>同一个</b> Apple 账号登录 → 点 <b>Install SideStore</b>。</p>
+  <div class="card warn" style="margin:12px 0 0">
+    <p class="mono"><b>⚠️ 这一步必须开着 WireGuard 的 Loopback 隧道。</b>
+    SideInstaller 2.6.0 靠它连到这台 iPhone 的配对端口；
+    「免 VPN 直连」是 2.7.0 的新特性，<b>2.7.0 还没发布</b>（2.6.0 是目前最新正式版）。</p>
+  </div>
   <p class="mono">装好后 Loopback 可以关掉了，SideStore 自带 EMProxy 服务器</p>
   <div class="card warn" style="margin:12px 0 0">
     <p class="mono"><b>免费账号只有 3 个 App 名额（含 SideStore 自己）</b>，每周最多 10 个 App ID。
     SideStore + 自动记账 + SideStore Helper 刚好占满，别再装别的侧载 App。</p>
+  </div>
+  <div class="card blue" style="margin:12px 0 0">
+    <p class="mono">📌 <b>登录报 -29004 怎么办</b> → 看第 <b>4.5 节</b>，那里有 SideInstaller 版的确定解法
+    （换 Anisette 服务器 / 换热点 / 改走 siboot 路线）。</p>
   </div>
 </div>
 
@@ -309,7 +352,9 @@
   <table class="tbl">
     <tr><th>现象</th><th>怎么办</th></tr>
     <tr><td>下载的 Loopback.conf 打不开 / 显示成文本</td><td>用 GitHub Release 那个按钮（<code>attachment</code> 头）。还是不行就下 <code>Loopback.zip</code></td></tr>
-    <tr><td><b>Auth error -29004</b><br>environment mismatch</td><td><b>开启 On-Device Anisette</b>（设置 › 高级 › User Customizations › ANISETTE 区域）。详见第 4.5 节</td></tr>
+    <tr><td><b>Auth error -29004</b><br>environment mismatch</td><td>在 <b>SideInstaller 设置 › Anisette 服务器</b> 里指定 <code>SideStore (New)</code>，冷却 5～15 分钟再试；或换手机热点。详见第 <b>4.5 节</b></td></tr>
+    <tr><td>在 SideStore 里 -29004</td><td>这次是<b>关掉</b> On-Device Anisette，并选带 <b>new</b> 的服务器、关掉 Enable Auto Rotation。方向与 SideInstaller 相反，别弄混</td></tr>
+    <tr><td>SideInstaller 装 SideStore 时报连不上</td><td>SideInstaller 2.6.0 <b>必须开着 Loopback</b>（免 VPN 是 2.7.0 的新特性，尚未发布）</td></tr>
     <tr><td><code>until: command not found</code></td><td>a-Shell mini 不支持复合语句。用本页的单行管道命令</td></tr>
     <tr><td><code>curl: (7) Failed to connect</code> 到 10.8.68.11</td><td>公司网络的客户端隔离，手机到不了 Mac。改用本页的公网直链</td></tr>
     <tr><td>下载一直转圈 / 超时</td><td>公司网络限速 GitHub。换个热点，或走 AirDrop 备用方案</td></tr>
