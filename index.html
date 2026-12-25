@@ -227,7 +227,10 @@ xcrun devicectl device copy to --device &lt;UDID&gt; --domain-type appDataContai
   <h3>⑥ 装「自动记账」</h3>
   <p>SideStore 里 <b>设置 › 侧载源 / Sources</b> → 添加下面的源地址：</p>
   <pre><code>https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/source.json</code></pre>
-  <p class="mono">然后在「我的 App」里点 <b>＋</b>，选 <b>自动记账</b> → 安装。</p>
+  <p class="mono">粘贴后先按键盘 <b>换行/Return</b>（不是右上角 ✓），等「自动记账」<b>预览卡片</b>出现后，
+  点卡片右侧 <b>⊕</b> 变成 ✓，最后才点右上角 <b>✓</b> 提交。
+  直接点右上角 ✓ 会<b>静默关闭、什么也不加</b>。</p>
+  <p class="mono">提交后到「我的 App」点 <b>＋</b>，选 <b>自动记账</b> → 安装。</p>
   <p class="mono">也可以直接用 iloader 的 <b>Import IPA</b> 导入
   <code>AutoLedger-unsigned.ipa</code>（bundle id <code>com.sc.autoledger.2026</code>，
   与你现在装的完全一致，<b>账本数据会完整保留</b>）。</p>
@@ -467,7 +470,9 @@ xcrun devicectl device copy to --device &lt;UDID&gt; --domain-type appDataContai
 <div class="card">
   <div class="tap"><b>①</b> 打开 <b>SideStore</b> → <b>添加源 (Add Source)</b> → 粘贴下面这行<br>
   <code>https://github.com/sc-SCheng/autoledger-source/releases/download/v1.0/source.json</code></div>
-  <div class="tap"><b>②</b> 列表出现「自动记账」→ 点 <b>Install</b></div>
+  <div class="tap"><b>②</b> <b>先按键盘 Return（换行）</b>→ 下方出现「自动记账」预览卡片 → 点卡片右侧 <b>⊕</b>（变 ✓）→ 再点右上角 <b>✓</b> 提交
+    <br><b style="color:#c2410c">⚠️ 只点右上角 ✓ 会静默关闭页面，源不会添加，也不报错</b></div>
+  <div class="tap"><b>②.5</b> 回到「Sources」确认出现自建源 → 点 <b>Install</b>（或「我的 App」→ ＋）</div>
   <div class="tap"><b>③</b> SideStore 用你的 Apple ID 签名并安装</div>
   <div class="card ok" style="margin:12px 0 0">
     <p><b>📲 备用方案：AirDrop 传 IPA</b>（完全不走网络，公司网络再差也能用）</p>
